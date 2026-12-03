@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: "Noto Sans Devanagari", "Mukta", system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom subtle scrollbars for independent editor/preview scrolling */
+.panel-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.55);
+}

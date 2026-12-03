@@ -1,0 +1,242 @@
+/* Standalone Panchang Poster Stylesheet
+ * Shared between React live preview and Puppeteer PNG renderer
+ * Reference dimensions: 1209 x 1475 px (aspect ratio 0.82:1)
+ */
+
+.panchang-poster {
+  position: relative;
+  width: 1209px;
+  height: 1475px;
+  background-color: #fdf1f2;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: "Noto Sans Devanagari", "Mukta", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+.panchang-poster *,
+.panchang-poster *::before,
+.panchang-poster *::after {
+  box-sizing: border-box;
+}
+
+/* SECTION A – TOP RED HEADER */
+.poster-header {
+  width: 100%;
+  height: 223px;
+  background-color: #de2e2c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px 16px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.poster-header-line1 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+  letter-spacing: 0;
+  max-width: 100%;
+}
+
+.poster-header-line2 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+  letter-spacing: 0;
+  max-width: 100%;
+}
+
+/* SECTION B – MAIN PANCHANG TABLE */
+.poster-table {
+  margin: 25px 42px 0 38px;
+  width: 1129px;
+  border: 1.5px solid #f69797;
+  border-radius: 52px 52px 0 0;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.poster-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  min-height: 88.5px;
+  padding: 8px 0;
+}
+
+.poster-row--first {
+  min-height: 79px;
+}
+
+.poster-row--white {
+  background-color: #ffffff;
+}
+
+.poster-row--pink {
+  background-color: #ffdbde;
+}
+
+.poster-row--choghadiya {
+  min-height: 197px;
+  align-items: flex-start;
+  padding-top: 22px;
+  padding-bottom: 16px;
+}
+
+.poster-row--special {
+  min-height: 157px;
+  align-items: flex-start;
+  padding-top: 44px;
+  padding-bottom: 20px;
+}
+
+.poster-label {
+  width: 263px;
+  flex-shrink: 0;
+  text-align: right;
+  padding-right: 26px;
+  color: #111111;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.24;
+  white-space: nowrap;
+}
+
+.poster-value {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  color: #7cb044;
+  font-weight: 700;
+  font-size: 41px;
+  line-height: 1.2;
+  padding-right: 28px;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.poster-value--rashi {
+  padding-right: 345px;
+}
+
+.poster-value--choghadiya {
+  padding-right: 425px;
+}
+
+.poster-value--special {
+  padding-right: 465px;
+}
+
+.poster-choghadiya-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.poster-choghadiya-item {
+  color: #7cb044;
+  font-weight: 700;
+}
+
+/* SECTION E – BOTTOM CONTACT & PORTRAIT */
+.poster-bottom-contact {
+  position: absolute;
+  left: 42px;
+  bottom: 32px;
+  width: 636px;
+  text-align: center;
+  color: #111111;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.56;
+  z-index: 10;
+}
+
+.poster-services-line {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.poster-phones-line {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.poster-portrait-cutout {
+  position: absolute;
+  right: 4px;
+  bottom: 112px;
+  width: 511px;
+  height: 553px;
+  z-index: 15;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.poster-portrait-cutout img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+  display: block;
+}
+
+.poster-portrait-circle {
+  position: absolute;
+  right: 58px;
+  bottom: 126px;
+  width: 396px;
+  height: 396px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 6px solid #fb9191;
+  background-color: #fff5f5;
+  z-index: 15;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.poster-portrait-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.poster-banner {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  width: 515px;
+  height: 90px;
+  background-color: #fb9191;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  z-index: 20;
+}
+
+.poster-banner-name {
+  margin: 0;
+  color: #000000;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
