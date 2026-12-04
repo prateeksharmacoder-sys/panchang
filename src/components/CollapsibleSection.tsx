@@ -31,9 +31,9 @@ export const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
             {icon}
           </span>
           <div className="min-w-0">
-            <h3 className="text-base font-semibold text-stone-900 truncate">{title}</h3>
+            <h3 className="text-lg font-semibold text-stone-900 truncate">{title}</h3>
             {subtitle ? (
-              <p className="text-sm text-stone-500 truncate">{subtitle}</p>
+              <p className="text-base text-stone-500 truncate">{subtitle}</p>
             ) : null}
           </div>
         </div>

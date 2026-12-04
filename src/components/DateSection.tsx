@@ -33,19 +33,19 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Gregorian Date (दिनांक)
           </label>
           <input
             type="date"
             value={data.gregorianDate}
             onChange={(e) => handleDateChange(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Day (वार)
           </label>
           <input
@@ -54,7 +54,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
             value={data.day}
             onChange={(e) => onChange({ day: e.target.value })}
             placeholder="जैसे: गुरुवार"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
           <datalist id="hindi-days-list">
             {HINDI_DAYS.map((d) => (
@@ -64,7 +64,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Hindu Season (ऋतु)
           </label>
           <input
@@ -73,7 +73,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
             value={data.hinduSeason}
             onChange={(e) => onChange({ hinduSeason: e.target.value })}
             placeholder="जैसे: हेमन्त ऋतु"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
           <datalist id="hindu-seasons-list">
             {HINDU_SEASONS.map((s) => (
@@ -83,7 +83,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Hindu Month (हिन्दू मास)
           </label>
           <input
@@ -92,7 +92,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
             value={data.hinduMonth}
             onChange={(e) => onChange({ hinduMonth: e.target.value })}
             placeholder="जैसे: मार्गशीर्ष"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
           <datalist id="hindu-months-list">
             {HINDU_MONTHS.map((m) => (
@@ -102,7 +102,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Paksha (पक्ष)
           </label>
           <input
@@ -111,7 +111,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
             value={data.paksha}
             onChange={(e) => onChange({ paksha: e.target.value })}
             placeholder="जैसे: कृष्ण पक्ष"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
           <datalist id="paksha-list">
             {PAKSHA_OPTIONS.map((p) => (
@@ -121,7 +121,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-stone-700 mb-1.5">
+          <label className="block text-base font-medium text-stone-700 mb-1.5">
             Vikram Samvat (विक्रम संवत)
           </label>
           <input
@@ -129,7 +129,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
             value={data.vikramSamvat}
             onChange={(e) => onChange({ vikramSamvat: e.target.value })}
             placeholder="जैसे: 2083"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
           />
         </div>
       </div>
