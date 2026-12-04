@@ -51,7 +51,7 @@ export const PanditProfileEditor: React.FC<PanditProfileEditorProps> = ({
     >
       <div>
         <label className="block text-base font-medium text-stone-700 mb-1.5">
-          Pandit Ji Name (नाम)
+          नाम
         </label>
         <input
           type="text"
@@ -91,7 +91,7 @@ export const PanditProfileEditor: React.FC<PanditProfileEditorProps> = ({
 
       <div>
         <label className="block text-base font-medium text-stone-700 mb-1.5">
-          Services Description (सेवा विवरण)
+          सेवा विवरण
         </label>
         <textarea
           rows={2}

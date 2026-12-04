@@ -34,7 +34,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Gregorian Date (दिनांक)
+            दिनांक
           </label>
           <input
             type="date"
@@ -46,7 +46,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
 
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Day (वार)
+            वार
           </label>
           <input
             type="text"
@@ -65,7 +65,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
 
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Hindu Season (ऋतु)
+            ऋतु
           </label>
           <input
             type="text"
@@ -84,7 +84,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
 
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Hindu Month (हिन्दू मास)
+            हिन्दू मास
           </label>
           <input
             type="text"
@@ -103,7 +103,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
 
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Paksha (पक्ष)
+            पक्ष
           </label>
           <input
             type="text"
@@ -122,7 +122,7 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
 
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Vikram Samvat (विक्रम संवत)
+            विक्रम संवत
           </label>
           <input
             type="text"

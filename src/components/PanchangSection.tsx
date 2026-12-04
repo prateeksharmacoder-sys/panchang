@@ -20,7 +20,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Tithi (तिथि)
+            तिथि
           </label>
           <input
             type="text"
@@ -32,7 +32,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Tithi Ending Time (समाप्ति समय)
+            तिथि समाप्ति समय
           </label>
           <input
             type="text"
@@ -48,7 +48,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Nakshatra (नक्षत्र)
+            नक्षत्र
           </label>
           <input
             type="text"
@@ -60,7 +60,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Nakshatra Ending Time (समाप्ति समय)
+            नक्षत्र समाप्ति समय 
           </label>
           <input
             type="text"
@@ -76,7 +76,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Yoga (योग)
+            योग
           </label>
           <input
             type="text"
@@ -88,7 +88,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Yoga Ending Time (समाप्ति समय)
+            योग समाप्ति समय
           </label>
           <input
             type="text"
@@ -104,7 +104,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Karana (करण)
+            करण
           </label>
           <input
             type="text"
@@ -116,7 +116,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Karana Ending Time (समाप्ति समय)
+            करण समाप्ति समय
           </label>
           <input
             type="text"
@@ -131,7 +131,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       {/* Rahu Kaal */}
       <div>
         <label className="block text-base font-medium text-stone-700 mb-1.5">
-          Rahu Kaal (राहुकाल)
+          राहुकाल
         </label>
         <input
           type="text"
@@ -146,7 +146,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Sunrise (सूर्योदय)
+            सूर्योदय
           </label>
           <input
             type="text"
@@ -158,7 +158,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Sunset (सूर्यास्त)
+            सूर्यास्त
           </label>
           <input
             type="text"
@@ -174,7 +174,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Chandra Rashi (चंद्र राशि)
+            चंद्र राशि
           </label>
           <input
             type="text"
@@ -186,7 +186,7 @@ export const PanchangSection: React.FC<PanchangSectionProps> = ({ data, onChange
         </div>
         <div>
           <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Chandra Rashi Timing (समय - वैकल्पिक)
+            चंद्र राशि समय - वैकल्पिक
           </label>
           <input
             type="text"
