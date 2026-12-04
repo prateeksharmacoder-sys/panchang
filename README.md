@@ -71,6 +71,10 @@ docker build -t panchang-poster-maker .
 docker run -p 3001:3001 panchang-poster-maker
 ```
 
+### Vercel
+
+This repository includes serverless API routes in `api/generate-poster.js` and `api/health.js` (using `puppeteer-core` + `@sparticuz/chromium`) and `vercel.json` bundling `public/**` assets, so pushing to Vercel supports both the frontend UI and `/api/generate-poster` PNG export out of the box.
+
 ### Render
 
 This repository includes `render.yaml` configured for Docker deployment with `/api/health` health checks. Connect the repository in Render as a Blueprint or Web Service (Docker runtime).
