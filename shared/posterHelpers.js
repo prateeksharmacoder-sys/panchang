@@ -167,7 +167,7 @@ export function buildSpecialText(data) {
 export function buildPhoneLine(data) {
   const phones = [(data.phone1 || '').trim(), (data.phone2 || '').trim()].filter(Boolean);
   if (phones.length === 0) return '';
-  return `संपर्क सूत्र: ${phones.join(',')}`;
+  return `संपर्क सूत्र: ${phones.join(', ')}`;
 }
 
 /**
@@ -176,34 +176,34 @@ export function buildPhoneLine(data) {
 export function computeHeaderFontSizes(line1, line2) {
   const len1 = (line1 || '').length;
   const len2 = (line2 || '').length;
-  const size1 = len1 <= 34 ? 57 : Math.max(34, Math.floor((57 * 34) / len1));
-  const size2 = len2 <= 46 ? 53 : Math.max(30, Math.floor((53 * 46) / len2));
+  const size1 = len1 <= 34 ? 55 : Math.max(32, Math.floor((55 * 34) / len1));
+  const size2 = len2 <= 46 ? 45 : Math.max(28, Math.floor((45 * 46) / len2));
   return { size1, size2 };
 }
 
 export function computeBannerFontSize(name) {
   const len = (name || '').trim().length;
-  if (len <= 25) return 45;
-  return Math.max(26, Math.floor((45 * 25) / len));
+  if (len <= 25) return 40;
+  return Math.max(24, Math.floor((40 * 25) / len));
 }
 
 export function computeValueFontSize(text, isProtectedZone) {
   const len = (text || '').trim().length;
   if (!isProtectedZone) {
-    if (len <= 34) return 41;
-    if (len <= 44) return 35;
-    return 30;
+    if (len <= 34) return 38;
+    if (len <= 44) return 33;
+    return 28;
   }
   // Rows overlapping horizontally with portrait need tighter wrapping
-  if (len <= 22) return 41;
-  if (len <= 34) return 34;
-  return 28;
+  if (len <= 22) return 38;
+  if (len <= 34) return 32;
+  return 27;
 }
 
 export function computeChoghadiyaSizing(count) {
-  if (count <= 3) return { fontSize: 41, lineHeight: 1.38 };
-  if (count === 4) return { fontSize: 33, lineHeight: 1.28 };
-  return { fontSize: 28, lineHeight: 1.2 };
+  if (count <= 3) return { fontSize: 38, lineHeight: 1.32 };
+  if (count === 4) return { fontSize: 31, lineHeight: 1.24 };
+  return { fontSize: 26, lineHeight: 1.18 };
 }
 
 /**

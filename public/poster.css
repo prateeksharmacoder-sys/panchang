@@ -1,13 +1,18 @@
-/* Standalone Panchang Poster Stylesheet
+/* Ornate Panchang Poster Stylesheet using extracted design components
  * Shared between React live preview and Puppeteer PNG renderer
- * Reference dimensions: 1209 x 1475 px (aspect ratio 0.82:1)
+ * Canvas dimensions: 1209 x 1475 px (aspect ratio 0.82:1)
  */
 
 .panchang-poster {
   position: relative;
   width: 1209px;
   height: 1475px;
-  background-color: #fdf1f2;
+  background-color: #fdf2ea;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 252, 248, 0.55) 0%, rgba(252, 232, 220, 0.3) 100%),
+    url('/images/ornaments/bg-parchment.png');
+  background-size: 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
   overflow: hidden;
   box-sizing: border-box;
   font-family: "Noto Sans Devanagari", "Mukta", sans-serif;
@@ -23,17 +28,147 @@
   box-sizing: border-box;
 }
 
-/* SECTION A – TOP RED HEADER */
+.panchang-poster img {
+  max-width: none;
+}
+
+/* DOUBLE DECORATIVE OUTER BORDER FRAME */
+.poster-frame-outer {
+  position: absolute;
+  inset: 8px;
+  border: 3.5px solid #c5271f;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.poster-frame-inner {
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid #e49b42;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 4 CORNER MANDALAS (from component sheet) */
+.poster-corner {
+  position: absolute;
+  width: 158px;
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  display: block;
+}
+
+.poster-corner--tl {
+  top: 8px;
+  left: 8px;
+}
+
+.poster-corner--tr {
+  top: 8px;
+  right: 8px;
+}
+
+.poster-corner--bl {
+  bottom: 8px;
+  left: 8px;
+}
+
+.poster-corner--br {
+  bottom: 8px;
+  right: 8px;
+}
+
+/* TOP SACRED VAISHNAVA EMBLEMS + SIDE FLOURISHES */
+.poster-top-emblems {
+  position: relative;
+  z-index: 5;
+  padding-top: 20px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.poster-flourish-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.poster-emblems-img {
+  height: 126px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ORNAMENTAL DIVIDERS (from component sheet) */
+.poster-divider-lotus {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 2px;
+  pointer-events: none;
+}
+
+.poster-divider-lotus img {
+  width: 560px;
+  height: auto;
+  display: block;
+}
+
+.poster-divider-table-top {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  justify-content: center;
+  margin: 4px auto -16px;
+  pointer-events: none;
+}
+
+.poster-divider-table-top img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.poster-divider-contact {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+  pointer-events: none;
+}
+
+.poster-divider-contact img {
+  width: 440px;
+  height: auto;
+  display: block;
+}
+
+/* SECTION A – CRIMSON & GOLD PILL HEADER */
 .poster-header {
-  width: 100%;
-  height: 223px;
-  background-color: #de2e2c;
+  position: relative;
+  z-index: 5;
+  margin: 0 48px;
+  width: 1113px;
+  height: 156px;
+  border-radius: 52px;
+  background: linear-gradient(180deg, #cd201c 0%, #991310 100%);
+  border: 4px solid #f5ba46;
+  box-shadow:
+    0 0 0 2.5px #9b1411,
+    0 8px 18px rgba(120, 20, 15, 0.24),
+    inset 0 2px 0 rgba(255, 224, 150, 0.35);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 32px 16px;
+  gap: 6px;
+  padding: 12px 36px;
   text-align: center;
   color: #ffffff;
 }
@@ -41,41 +176,47 @@
 .poster-header-line1 {
   margin: 0;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.24;
   color: #ffffff;
   letter-spacing: 0;
   max-width: 100%;
+  text-shadow: 0 2px 4px rgba(60, 5, 5, 0.35);
 }
 
 .poster-header-line2 {
   margin: 0;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.24;
   color: #ffffff;
   letter-spacing: 0;
   max-width: 100%;
+  text-shadow: 0 2px 4px rgba(60, 5, 5, 0.35);
 }
 
 /* SECTION B – MAIN PANCHANG TABLE */
 .poster-table {
-  margin: 25px 42px 0 38px;
-  width: 1129px;
-  border: 1.5px solid #f69797;
-  border-radius: 52px 52px 0 0;
+  position: relative;
+  z-index: 5;
+  margin: 0 39px;
+  width: 1131px;
+  border: 1.5px solid #d57a78;
+  border-radius: 46px;
   overflow: hidden;
   background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(170, 60, 60, 0.08);
 }
 
 .poster-row {
   display: flex;
   width: 100%;
   align-items: center;
-  min-height: 88.5px;
-  padding: 8px 0;
+  min-height: 61px;
+  padding: 5px 0;
 }
 
 .poster-row--first {
-  min-height: 79px;
+  min-height: 74px;
+  padding-top: 14px;
 }
 
 .poster-row--white {
@@ -83,32 +224,32 @@
 }
 
 .poster-row--pink {
-  background-color: #ffdbde;
+  background-color: #fde1e3;
 }
 
 .poster-row--choghadiya {
-  min-height: 197px;
+  min-height: 173px;
   align-items: flex-start;
-  padding-top: 22px;
-  padding-bottom: 16px;
+  padding-top: 14px;
+  padding-bottom: 12px;
 }
 
 .poster-row--special {
-  min-height: 157px;
+  min-height: 136px;
   align-items: flex-start;
-  padding-top: 44px;
-  padding-bottom: 20px;
+  padding-top: 24px;
+  padding-bottom: 18px;
 }
 
 .poster-label {
-  width: 263px;
+  width: 268px;
   flex-shrink: 0;
   text-align: right;
-  padding-right: 26px;
+  padding-right: 22px;
   color: #111111;
   font-weight: 700;
-  font-size: 42px;
-  line-height: 1.24;
+  font-size: 38px;
+  line-height: 1.22;
   white-space: nowrap;
 }
 
@@ -116,9 +257,9 @@
   flex: 1;
   min-width: 0;
   text-align: left;
-  color: #7cb044;
+  color: #4d8222;
   font-weight: 700;
-  font-size: 41px;
+  font-size: 38px;
   line-height: 1.2;
   padding-right: 28px;
   overflow-wrap: break-word;
@@ -130,35 +271,38 @@
 }
 
 .poster-value--choghadiya {
-  padding-right: 425px;
+  padding-right: 415px;
 }
 
 .poster-value--special {
-  padding-right: 465px;
+  padding-right: 455px;
 }
 
 .poster-choghadiya-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .poster-choghadiya-item {
-  color: #7cb044;
+  color: #4d8222;
   font-weight: 700;
 }
 
-/* SECTION E – BOTTOM CONTACT & PORTRAIT */
+/* SECTION E – BOTTOM CONTACT, PORTRAIT & PILL BANNER */
 .poster-bottom-contact {
   position: absolute;
   left: 42px;
-  bottom: 32px;
-  width: 636px;
+  bottom: 118px;
+  width: 632px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
   color: #111111;
   font-weight: 700;
-  font-size: 30px;
-  line-height: 1.56;
+  font-size: 28px;
+  line-height: 1.5;
   z-index: 10;
 }
 
@@ -174,10 +318,10 @@
 
 .poster-portrait-cutout {
   position: absolute;
-  right: 4px;
-  bottom: 112px;
-  width: 511px;
-  height: 553px;
+  right: 28px;
+  bottom: 182px;
+  width: 455px;
+  height: 495px;
   z-index: 15;
   pointer-events: none;
   display: flex;
@@ -197,17 +341,17 @@
 
 .poster-portrait-circle {
   position: absolute;
-  right: 58px;
-  bottom: 126px;
-  width: 396px;
-  height: 396px;
+  right: 106px;
+  bottom: 222px;
+  width: 365px;
+  height: 365px;
   border-radius: 9999px;
   overflow: hidden;
-  border: 6px solid #fb9191;
+  border: 5px solid #c2221d;
   background-color: #fff5f5;
   z-index: 15;
   pointer-events: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
 .poster-portrait-circle img {
@@ -220,23 +364,41 @@
 
 .poster-banner {
   position: absolute;
-  right: 0;
-  bottom: 22px;
+  right: 34px;
+  bottom: 132px;
   width: 515px;
-  height: 90px;
-  background-color: #fb9191;
+  height: 80px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fde2e1 0%, #f4b2b5 100%);
+  border: 3px solid #c2221d;
+  box-shadow: 0 6px 14px rgba(130, 20, 15, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 20px;
+  padding: 0 24px;
   z-index: 20;
 }
 
 .poster-banner-name {
   margin: 0;
-  color: #000000;
+  color: #111111;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
+}
+
+.poster-bottom-lotus {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.poster-bottom-lotus img {
+  height: 62px;
+  width: auto;
+  display: block;
 }

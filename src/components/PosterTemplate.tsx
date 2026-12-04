@@ -28,7 +28,59 @@ export const PosterTemplate: React.FC<PosterTemplateProps> = ({ data, id }) => {
 
   return (
     <div id={id} className="panchang-poster" data-poster-root="true">
-      {/* SECTION A – TOP RED HEADER */}
+      {/* OUTER DOUBLE BORDER FRAME & 4 CORNER MANDALAS */}
+      <div className="poster-frame-outer" aria-hidden="true" />
+      <div className="poster-frame-inner" aria-hidden="true" />
+      <img
+        src="/images/ornaments/corner-tl.png"
+        alt=""
+        className="poster-corner poster-corner--tl"
+        aria-hidden="true"
+      />
+      <img
+        src="/images/ornaments/corner-tr.png"
+        alt=""
+        className="poster-corner poster-corner--tr"
+        aria-hidden="true"
+      />
+      <img
+        src="/images/ornaments/corner-bl.png"
+        alt=""
+        className="poster-corner poster-corner--bl"
+        aria-hidden="true"
+      />
+      <img
+        src="/images/ornaments/corner-br.png"
+        alt=""
+        className="poster-corner poster-corner--br"
+        aria-hidden="true"
+      />
+
+      {/* TOP VAISHNAVA SYMBOL GROUP + SIDE FLOURISHES */}
+      <div className="poster-top-emblems" aria-hidden="true">
+        <img
+          src="/images/ornaments/side-flourish-l.png"
+          alt=""
+          className="poster-flourish-img"
+        />
+        <img
+          src="/images/top-emblems.png"
+          alt=""
+          className="poster-emblems-img"
+        />
+        <img
+          src="/images/ornaments/side-flourish-r.png"
+          alt=""
+          className="poster-flourish-img"
+        />
+      </div>
+
+      {/* DIVIDER WITH LOTUS (BELOW SYMBOL) */}
+      <div className="poster-divider-lotus" aria-hidden="true">
+        <img src="/images/ornaments/divider-lotus.png" alt="" />
+      </div>
+
+      {/* SECTION A – RED ROUNDED HEADER */}
       <header className="poster-header">
         <div className="poster-header-line1" style={{ fontSize: `${size1}px` }}>
           {line1}
@@ -39,6 +91,11 @@ export const PosterTemplate: React.FC<PosterTemplateProps> = ({ data, id }) => {
           </div>
         ) : null}
       </header>
+
+      {/* LOTUS ICON (SMALL) ABOVE TABLE */}
+      <div className="poster-divider-table-top" aria-hidden="true">
+        <img src="/images/ornaments/small-lotus.png" alt="" />
+      </div>
 
       {/* SECTION B – MAIN PANCHANG TABLE */}
       <section className="poster-table" aria-label="पंचांग विवरण">
@@ -102,9 +159,12 @@ export const PosterTemplate: React.FC<PosterTemplateProps> = ({ data, id }) => {
         })}
       </section>
 
-      {/* SECTION E – BOTTOM LEFT CONTACT */}
+      {/* SECTION E – BOTTOM LEFT DIVIDER + CONTACT */}
       {(servicesText || phoneLine) && (
         <div className="poster-bottom-contact">
+          <div className="poster-divider-contact" aria-hidden="true">
+            <img src="/images/ornaments/divider-section.png" alt="" />
+          </div>
           {servicesText ? <p className="poster-services-line">{servicesText}</p> : null}
           {phoneLine ? <p className="poster-phones-line">{phoneLine}</p> : null}
         </div>
@@ -123,7 +183,7 @@ export const PosterTemplate: React.FC<PosterTemplateProps> = ({ data, id }) => {
         </div>
       ) : null}
 
-      {/* SECTION E – NAME BANNER */}
+      {/* SECTION E – NAME BOX */}
       {panditName ? (
         <div className="poster-banner">
           <p className="poster-banner-name" style={{ fontSize: `${bannerFontSize}px` }}>
@@ -131,6 +191,11 @@ export const PosterTemplate: React.FC<PosterTemplateProps> = ({ data, id }) => {
           </p>
         </div>
       ) : null}
+
+      {/* BOTTOM LOTUS ORNAMENT */}
+      <div className="poster-bottom-lotus" aria-hidden="true">
+        <img src="/images/ornaments/bottom-lotus.png" alt="" />
+      </div>
     </div>
   );
 };

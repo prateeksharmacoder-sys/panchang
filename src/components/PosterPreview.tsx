@@ -118,7 +118,7 @@ export const PosterPreview: React.FC<PosterPreviewProps> = ({ data }) => {
       </div>
 
       {/* Scrollable Poster Stage */}
-      <div className="flex-1 overflow-auto panel-scroll p-4 sm:p-6 flex items-start justify-center bg-stone-200/70">
+      <div className="flex-1 overflow-auto panel-scroll p-4 sm:p-6 bg-stone-200/70">
         <div
           style={{
             width: `${scaledWidth}px`,
@@ -126,7 +126,7 @@ export const PosterPreview: React.FC<PosterPreviewProps> = ({ data }) => {
             position: 'relative',
             flexShrink: 0,
           }}
-          className="shadow-2xl ring-1 ring-black/10 bg-white"
+          className="mx-auto shadow-2xl ring-1 ring-black/10 bg-white"
         >
           <div
             style={{

@@ -151,6 +151,7 @@ export function buildPosterHtml(data, baseUrl) {
   const contactHtml =
     servicesText || phoneLine
       ? `<div class="poster-bottom-contact">
+          <div class="poster-divider-contact" aria-hidden="true"><img src="/images/ornaments/divider-section.png" alt="" /></div>
           ${servicesText ? `<p class="poster-services-line">${escapeHtml(servicesText)}</p>` : ''}
           ${phoneLine ? `<p class="poster-phones-line">${escapeHtml(phoneLine)}</p>` : ''}
         </div>`
@@ -189,16 +190,30 @@ export function buildPosterHtml(data, baseUrl) {
   </head>
   <body>
     <div class="panchang-poster" data-poster-root="true">
+      <div class="poster-frame-outer" aria-hidden="true"></div>
+      <div class="poster-frame-inner" aria-hidden="true"></div>
+      <img src="/images/ornaments/corner-tl.png" alt="" class="poster-corner poster-corner--tl" aria-hidden="true" />
+      <img src="/images/ornaments/corner-tr.png" alt="" class="poster-corner poster-corner--tr" aria-hidden="true" />
+      <img src="/images/ornaments/corner-bl.png" alt="" class="poster-corner poster-corner--bl" aria-hidden="true" />
+      <img src="/images/ornaments/corner-br.png" alt="" class="poster-corner poster-corner--br" aria-hidden="true" />
+      <div class="poster-top-emblems" aria-hidden="true">
+        <img src="/images/ornaments/side-flourish-l.png" alt="" class="poster-flourish-img" />
+        <img src="/images/top-emblems.png" alt="" class="poster-emblems-img" />
+        <img src="/images/ornaments/side-flourish-r.png" alt="" class="poster-flourish-img" />
+      </div>
+      <div class="poster-divider-lotus" aria-hidden="true"><img src="/images/ornaments/divider-lotus.png" alt="" /></div>
       <header class="poster-header">
         <div class="poster-header-line1" style="font-size:${size1}px;">${escapeHtml(line1)}</div>
         ${line2 ? `<div class="poster-header-line2" style="font-size:${size2}px;">${escapeHtml(line2)}</div>` : ''}
       </header>
+      <div class="poster-divider-table-top" aria-hidden="true"><img src="/images/ornaments/small-lotus.png" alt="" /></div>
       <section class="poster-table">
         ${rowsHtml}
       </section>
       ${contactHtml}
       ${portraitHtml}
       ${bannerHtml}
+      <div class="poster-bottom-lotus" aria-hidden="true"><img src="/images/ornaments/bottom-lotus.png" alt="" /></div>
     </div>
   </body>
 </html>`;

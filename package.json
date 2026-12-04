@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "concurrently -k -n CLIENT,SERVER -c cyan,yellow \"npm run client\" \"npm run server\"",
     "client": "vite",
-    "server": "node backend/server.js",
+    "server": "node --watch backend/server.js",
     "build": "node ./node_modules/vite/bin/vite.js build",
     "start": "node backend/server.js",
     "typecheck": "tsc --noEmit"
