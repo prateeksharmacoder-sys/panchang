@@ -1,4 +1,4 @@
-export const HINDI_MONTHS = [
+const HINDI_MONTHS = [
   'जनवरी',
   'फरवरी',
   'मार्च',
@@ -13,7 +13,7 @@ export const HINDI_MONTHS = [
   'दिसम्बर',
 ];
 
-export const ENGLISH_MONTHS = [
+const ENGLISH_MONTHS = [
   'January',
   'February',
   'March',
@@ -118,7 +118,7 @@ export function buildExportFilename(isoDate) {
 /**
  * Combines a Panchang element and optional ending time cleanly.
  */
-export function combineValueWithEnd(value, endTime) {
+function combineValueWithEnd(value, endTime) {
   const v = (value || '').trim();
   const e = (endTime || '').trim();
   if (!v && !e) return '';
@@ -154,7 +154,7 @@ export function buildHeaderLines(data) {
 /**
  * Builds special information display text.
  */
-export function buildSpecialText(data) {
+function buildSpecialText(data) {
   const fest = (data.festivalVrat || '').trim();
   const msg = (data.specialMessage || '').trim();
   if (fest && msg) return `${fest} — ${msg}`;

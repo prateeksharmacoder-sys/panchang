@@ -12,7 +12,7 @@ import {
 
 let cachedInlineAssets = null;
 
-export function escapeHtml(value) {
+function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -234,4 +234,51 @@ export function buildPosterHtml(data, { baseUrl = '', inlineAssetsDir = '' } = {
     </div>
   </body>
 </html>`;
+}
+
+/**
+ * Renders the poster HTML on a Puppeteer Page, waits for fonts/images, and captures a PNG buffer.
+ */
+export async function renderPosterBuffer(page, data, { scale = 2, baseUrl = '', inlineAssetsDir = '', timeout = 30000 } = {}) {
+  const safeScale = scale === 3 ? 3 : scale === 1 ? 1 : 2;
+  await page.setViewport({
+    width: 1209,
+    height: 1475,
+    deviceScaleFactor: safeScale,
+  });
+
+  const html = buildPosterHtml(data, { baseUrl, inlineAssetsDir });
+  await page.setContent(html, { waitUntil: 'networkidle0', timeout });
+
+  await page.evaluate(async () => {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    await Promise.all(
+      Array.from(document.images).map(async (img) => {
+        if (!img.complete) {
+          await new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+          });
+        }
+        if (typeof img.decode === 'function') {
+          try {
+            await img.decode();
+          } catch {
+            // Ignore decode errors
+          }
+        }
+      })
+    );
+  });
+
+  const posterEl = await page.$('.panchang-poster');
+  if (!posterEl) {
+    throw new Error('Poster root element not found during rendering');
+  }
+
+  return Buffer.from(
+    await posterEl.screenshot({ type: 'png', omitBackground: false })
+  );
 }

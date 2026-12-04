@@ -6,6 +6,7 @@ import {
   type PortraitStyle,
 } from '../types/panchang';
 import { CollapsibleSection } from './CollapsibleSection';
+import { FormInput } from './FormField';
 
 interface PanditProfileEditorProps {
   data: PanchangPosterData;
@@ -49,44 +50,26 @@ export const PanditProfileEditor: React.FC<PanditProfileEditorProps> = ({
       icon={<User className="w-4 h-4" />}
       defaultOpen
     >
-      <div>
-        <label className="block text-base font-medium text-stone-700 mb-1.5">
-          नाम
-        </label>
-        <input
-          type="text"
-          value={data.panditName}
-          onChange={(e) => onChange({ panditName: e.target.value })}
-          placeholder="आचार्य विष्णु प्रसाद शर्मा"
-          className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-        />
-      </div>
+      <FormInput
+        label="नाम"
+        value={data.panditName}
+        onChange={(panditName) => onChange({ panditName })}
+        placeholder="आचार्य विष्णु प्रसाद शर्मा"
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Phone Number 1 (संपर्क 1)
-          </label>
-          <input
-            type="text"
-            value={data.phone1}
-            onChange={(e) => onChange({ phone1: e.target.value })}
-            placeholder="9873204305"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-        </div>
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            Phone Number 2 (संपर्क 2)
-          </label>
-          <input
-            type="text"
-            value={data.phone2}
-            onChange={(e) => onChange({ phone2: e.target.value })}
-            placeholder="9873204304"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-        </div>
+        <FormInput
+          label="Phone Number 1 (संपर्क 1)"
+          value={data.phone1}
+          onChange={(phone1) => onChange({ phone1 })}
+          placeholder="9873204305"
+        />
+        <FormInput
+          label="Phone Number 2 (संपर्क 2)"
+          value={data.phone2}
+          onChange={(phone2) => onChange({ phone2 })}
+          placeholder="9873204304"
+        />
       </div>
 
       <div>

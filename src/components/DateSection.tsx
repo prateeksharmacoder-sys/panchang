@@ -9,6 +9,7 @@ import {
   getHindiDayFromDate,
 } from '../../shared/posterHelpers.js';
 import { CollapsibleSection } from './CollapsibleSection';
+import { FormInput } from './FormField';
 
 interface DateSectionProps {
   data: PanchangPosterData;
@@ -32,107 +33,60 @@ export const DateSection: React.FC<DateSectionProps> = ({ data, onChange }) => {
       defaultOpen
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            दिनांक
-          </label>
-          <input
-            type="date"
-            value={data.gregorianDate}
-            onChange={(e) => handleDateChange(e.target.value)}
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-        </div>
-
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            वार
-          </label>
-          <input
-            type="text"
-            list="hindi-days-list"
-            value={data.day}
-            onChange={(e) => onChange({ day: e.target.value })}
-            placeholder="जैसे: गुरुवार"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-          <datalist id="hindi-days-list">
-            {HINDI_DAYS.map((d) => (
-              <option key={d} value={d} />
-            ))}
-          </datalist>
-        </div>
-
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            ऋतु
-          </label>
-          <input
-            type="text"
-            list="hindu-seasons-list"
-            value={data.hinduSeason}
-            onChange={(e) => onChange({ hinduSeason: e.target.value })}
-            placeholder="जैसे: हेमन्त ऋतु"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-          <datalist id="hindu-seasons-list">
-            {HINDU_SEASONS.map((s) => (
-              <option key={s} value={s} />
-            ))}
-          </datalist>
-        </div>
-
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            हिन्दू मास
-          </label>
-          <input
-            type="text"
-            list="hindu-months-list"
-            value={data.hinduMonth}
-            onChange={(e) => onChange({ hinduMonth: e.target.value })}
-            placeholder="जैसे: मार्गशीर्ष"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-          <datalist id="hindu-months-list">
-            {HINDU_MONTHS.map((m) => (
-              <option key={m} value={m} />
-            ))}
-          </datalist>
-        </div>
-
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            पक्ष
-          </label>
-          <input
-            type="text"
-            list="paksha-list"
-            value={data.paksha}
-            onChange={(e) => onChange({ paksha: e.target.value })}
-            placeholder="जैसे: कृष्ण पक्ष"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-          <datalist id="paksha-list">
-            {PAKSHA_OPTIONS.map((p) => (
-              <option key={p} value={p} />
-            ))}
-          </datalist>
-        </div>
-
-        <div>
-          <label className="block text-base font-medium text-stone-700 mb-1.5">
-            विक्रम संवत
-          </label>
-          <input
-            type="text"
-            value={data.vikramSamvat}
-            onChange={(e) => onChange({ vikramSamvat: e.target.value })}
-            placeholder="जैसे: 2083"
-            className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-lg text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
-          />
-        </div>
+        <FormInput
+          label="Gregorian Date (दिनांक)"
+          type="date"
+          value={data.gregorianDate}
+          onChange={handleDateChange}
+        />
+        <FormInput
+          label="Day (वार)"
+          list="hindi-days-list"
+          value={data.day}
+          onChange={(day) => onChange({ day })}
+          placeholder="जैसे: गुरुवार"
+        />
+        <FormInput
+          label="Hindu Season (ऋतु)"
+          list="hindu-seasons-list"
+          value={data.hinduSeason}
+          onChange={(hinduSeason) => onChange({ hinduSeason })}
+          placeholder="जैसे: हेमन्त ऋतु"
+        />
+        <FormInput
+          label="Hindu Month (हिन्दू मास)"
+          list="hindu-months-list"
+          value={data.hinduMonth}
+          onChange={(hinduMonth) => onChange({ hinduMonth })}
+          placeholder="जैसे: मार्गशीर्ष"
+        />
+        <FormInput
+          label="Paksha (पक्ष)"
+          list="paksha-list"
+          value={data.paksha}
+          onChange={(paksha) => onChange({ paksha })}
+          placeholder="जैसे: कृष्ण पक्ष"
+        />
+        <FormInput
+          label="Vikram Samvat (विक्रम संवत)"
+          value={data.vikramSamvat}
+          onChange={(vikramSamvat) => onChange({ vikramSamvat })}
+          placeholder="जैसे: 2083"
+        />
       </div>
+
+      <datalist id="hindi-days-list">
+        {HINDI_DAYS.map((d) => <option key={d} value={d} />)}
+      </datalist>
+      <datalist id="hindu-seasons-list">
+        {HINDU_SEASONS.map((s) => <option key={s} value={s} />)}
+      </datalist>
+      <datalist id="hindu-months-list">
+        {HINDU_MONTHS.map((m) => <option key={m} value={m} />)}
+      </datalist>
+      <datalist id="paksha-list">
+        {PAKSHA_OPTIONS.map((p) => <option key={p} value={p} />)}
+      </datalist>
     </CollapsibleSection>
   );
 };

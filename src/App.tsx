@@ -22,14 +22,7 @@ import { DownloadButton } from './components/DownloadButton';
 import { SavedPostersModal } from './components/SavedPostersModal';
 
 export function App() {
-  const [posterData, setPosterData] = useState<PanchangPosterData>(() => {
-    const draft = loadDraftData();
-    const savedProfile = loadPanditProfile();
-    if (savedProfile && !localStorage.getItem('panchang_current_draft_v1')) {
-      return { ...draft, ...savedProfile };
-    }
-    return draft;
-  });
+  const [posterData, setPosterData] = useState<PanchangPosterData>(loadDraftData);
 
   const [savedPosters, setSavedPosters] = useState<SavedPosterRecord[]>(() =>
     loadSavedPosters()

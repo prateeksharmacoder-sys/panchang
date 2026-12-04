@@ -13,7 +13,12 @@ const PROFILE_KEY = 'panchang_pandit_profile_v1';
 export function loadDraftData(): PanchangPosterData {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
-    if (!raw) return { ...DEFAULT_PANCHANG_DATA };
+    if (!raw) {
+      const savedProfile = loadPanditProfile();
+      return savedProfile
+        ? { ...DEFAULT_PANCHANG_DATA, ...savedProfile }
+        : { ...DEFAULT_PANCHANG_DATA };
+    }
     const parsed = JSON.parse(raw) as Partial<PanchangPosterData>;
     return {
       ...DEFAULT_PANCHANG_DATA,
