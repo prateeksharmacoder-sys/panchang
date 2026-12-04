@@ -52,7 +52,7 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
 
       <div className="space-y-2.5">
         {entries.length === 0 ? (
-          <p className="text-xs text-stone-500 italic py-2">
+          <p className="text-sm text-stone-500 italic py-2">
             कोई चौघड़िया नहीं जोड़ा गया है। नीचे बटन से नया चौघड़िया जोड़ें।
           </p>
         ) : null}
@@ -63,7 +63,7 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
             className="grid grid-cols-12 gap-2 items-end rounded-lg border border-stone-200 bg-stone-50/70 p-2.5"
           >
             <div className="col-span-4">
-              <label className="block text-[11px] font-medium text-stone-600 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1.5">
                 नाम #{idx + 1}
               </label>
               <input
@@ -72,12 +72,12 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
                 value={entry.name}
                 onChange={(e) => handleItemChange(entry.id, 'name', e.target.value)}
                 placeholder="लाभ"
-                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-2 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
               />
             </div>
 
             <div className="col-span-3">
-              <label className="block text-[11px] font-medium text-stone-600 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1.5">
                 प्रारंभ (Start)
               </label>
               <input
@@ -87,12 +87,12 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
                   handleItemChange(entry.id, 'startTime', e.target.value)
                 }
                 placeholder="08:16"
-                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-2 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
               />
             </div>
 
             <div className="col-span-3">
-              <label className="block text-[11px] font-medium text-stone-600 mb-1">
+              <label className="block text-sm font-medium text-stone-600 mb-1.5">
                 समाप्ति (End)
               </label>
               <input
@@ -102,7 +102,7 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
                   handleItemChange(entry.id, 'endTime', e.target.value)
                 }
                 placeholder="09:34"
-                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+                className="w-full rounded-md border border-stone-300 bg-white px-2.5 py-2 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
               />
             </div>
 
@@ -112,7 +112,7 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
                 onClick={() => handleDelete(entry.id)}
                 title="चौघड़िया हटाएं"
                 aria-label="Delete Choghadiya"
-                className="inline-flex h-8.5 w-8.5 items-center justify-center rounded-md border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -124,7 +124,7 @@ export const ChoghadiyaEditor: React.FC<ChoghadiyaEditorProps> = ({
       <button
         type="button"
         onClick={handleAdd}
-        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-rose-300 bg-rose-50/50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100/70 transition-colors cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-rose-300 bg-rose-50/50 px-3 py-2.5 text-sm font-semibold text-rose-700 hover:bg-rose-100/70 transition-colors cursor-pointer"
       >
         <Plus className="w-4 h-4" />
         Add Another Choghadiya (चौघड़िया जोड़ें)

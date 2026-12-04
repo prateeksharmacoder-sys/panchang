@@ -17,7 +17,7 @@ export const SpecialSection: React.FC<SpecialSectionProps> = ({ data, onChange }
       defaultOpen
     >
       <div>
-        <label className="block text-xs font-medium text-stone-700 mb-1">
+        <label className="block text-sm font-medium text-stone-700 mb-1.5">
           Festival / Vrat (व्रत / पर्व)
         </label>
         <input
@@ -25,12 +25,12 @@ export const SpecialSection: React.FC<SpecialSectionProps> = ({ data, onChange }
           value={data.festivalVrat}
           onChange={(e) => onChange({ festivalVrat: e.target.value })}
           placeholder="जैसे: उत्पन्ना एकादशी"
-          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
+          className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-stone-700 mb-1">
+        <label className="block text-sm font-medium text-stone-700 mb-1.5">
           Special Message (विशेष संदेश - वैकल्पिक)
         </label>
         <textarea
@@ -38,7 +38,7 @@ export const SpecialSection: React.FC<SpecialSectionProps> = ({ data, onChange }
           value={data.specialMessage}
           onChange={(e) => onChange({ specialMessage: e.target.value })}
           placeholder="अतिरिक्त संदेश (यदि हो)..."
-          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none resize-y"
+          className="w-full rounded-lg border border-stone-300 px-3 py-2.5 text-base text-stone-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-200 outline-none resize-y"
         />
       </div>
     </CollapsibleSection>
