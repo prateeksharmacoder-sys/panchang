@@ -60,6 +60,30 @@ npm start
 
 Then open `http://localhost:3001` in your browser.
 
+## Deployment
+
+### Docker (Recommended for Render, Railway, Fly.io, VPS)
+
+The included `Dockerfile` installs system Chromium and builds the full-stack bundle:
+
+```bash
+docker build -t panchang-poster-maker .
+docker run -p 3001:3001 panchang-poster-maker
+```
+
+### Render
+
+This repository includes `render.yaml` configured for Docker deployment with `/api/health` health checks. Connect the repository in Render as a Blueprint or Web Service (Docker runtime).
+
+### Environment Variables
+
+See `.env.example`:
+- `PORT` (default `3001`)
+- `HOST` (default `0.0.0.0`)
+- `CORS_ORIGIN` (default `*`)
+- `PUPPETEER_EXECUTABLE_PATH` (optional path to Chrome/Chromium)
+- `VITE_API_URL` (optional, only needed if hosting frontend and backend on separate domains)
+
 ## Project Structure
 
 ```text

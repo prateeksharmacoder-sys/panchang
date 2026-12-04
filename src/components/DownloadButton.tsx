@@ -39,7 +39,8 @@ export const DownloadButton: React.FC<DownloadButtonProps> = ({
     try {
       await waitForClientAssets(data.portraitUrl);
 
-      const response = await fetch('/api/generate-poster', {
+      const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+      const response = await fetch(`${apiBase}/api/generate-poster`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

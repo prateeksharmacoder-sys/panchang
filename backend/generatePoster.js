@@ -45,8 +45,17 @@ async function getBrowser() {
       '--no-sandbox',
       '--disable-setuid-sandbox',
       '--disable-dev-shm-usage',
+      '--disable-gpu',
       '--font-render-hinting=none',
     ];
+    const configuredExecutable = process.env.PUPPETEER_EXECUTABLE_PATH;
+    if (configuredExecutable && fs.existsSync(configuredExecutable)) {
+      return await puppeteer.launch({
+        headless: true,
+        executablePath: configuredExecutable,
+        args: launchArgs,
+      });
+    }
     try {
       return await puppeteer.launch({
         headless: true,
